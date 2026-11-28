@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Случайный размер текста</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #fff8e7;
+    }
+    #box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 500px;
+    }
+    #text {
+      color: #333;
+      font-size: 18px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      transition: font-size 0.2s ease;
+      /* сюда будет применяться случайный fontSize */
+    }
+    #btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #e67e22;
+      color: white;
+      cursor: pointer;
+    }
+    #btn:hover { background: #ca6f1e; }
+  </style>
+</head>
+<body>
+
+  <div id="box">
+    <p id="text">Нажми кнопку — текст станет случайного размера.</p>
+    <button id="btn" onclick="randomSize()">Случайный размер</button>
+  </div>
+
+<script>
+    let text = document.getElementById('text')
+    randomlnt = Math.floor(Math.random() * 100) + 0
+
+    function randomSize() {
+        let count = Math.floor(Math.random() * 50) + 0
+        text.style.fontSize = String(count) + 'px'
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+</style>
+<body>
+    <h1 id="title">Старый текст</h1>
+    <button onclick="changeText()">click here</button>
+    <p id="word">JavaScript</p>
+    <button onclick="quantity()">Показать длину</button>
+    <button id="btn" onclick="changebtn()">Нажми меня</button>
+    <h2>----------------------------------------------------------------</h2>
+    <button onclick="red()">Красный</button>
+    <button onclick="yellow()">Жёлтый</button>
+    <button onclick="green()">Зелёный</button>
+    <div id="box" style="width:100px; height:100px; background:skyblue; margin-top: 20px; margin-bottom: 10px;"></div>
+    <button onclick="increase()">Увиличить</button>
+    <button onclick="decrease()">Уменшить</button>
+
+<script>
+    let title = document.getElementById('title')
+    let word = document.getElementById('word')
+    let btn = document.getElementById('btn')
+    let box = document.getElementById('box')
+    let count = 100
+    
+
+    function changeText() {
+        title.textContent = 'Привет, мир!'
+    }
+    function quantity() {
+        word.textContent = '10'
+    }
+    function changebtn() {
+        btn.textContent = 'Нажато!'
+    }
+    function red() {
+        document.body.style.backgroundColor = 'red'
+    }
+    function yellow() {
+        document.body.style.backgroundColor = 'yellow'
+    }
+    function green() {
+        document.body.style.backgroundColor = 'green'
+    }
+    function increase() {
+        count += 10
+        box.style.height = String(count) + 'px'
+        box.style.width = String(count) + 'px'
+    }
+    function decrease() {
+        count -= 10
+        box.style.height = String(count) + 'px'
+        box.style.width = String(count) + 'px'
+    }
+
+</script>
+</body>
+</html>

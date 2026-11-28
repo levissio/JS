@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Случайная цитата</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #fafafa;
+    }
+    #box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      text-align: center;
+    }
+    #quote {
+      color: #222;
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    #author {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    #btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #9b59b6;
+      color: white;
+      cursor: pointer;
+    }
+    #btn:hover { background: #7d3c98; }
+  </style>
+</head>
+<body>
+
+    <div id="box">
+        <p id="quote">Нажми кнопку, чтобы получить случайную цитату!</p>
+        <p id="author"></p>
+        <button id="btn" onclick="randomQuote()">Случайная цитата</button>
+    </div>
+
+  <script>
+    let text = document.getElementById('quote')
+    let author = document.getElementById('author')
+
+    let quote1 = {
+        text : '«Я знаю, что ничего не знаю.»',
+        author : 'Сократ'
+    }
+    let quote2 = {
+        text : '«Воображение важнее знания.»',
+        author : 'Альберт Эйнштейн'
+    }
+    let quote3 = {
+        text : '«Всё течёт, всё изменяется.»',
+        author : 'Гераклит'
+    }
+    let quote4 = {
+        text : '«Лучше зажечь маленькую свечу, чем проклинать темноту.»',
+        author : 'Конфуций'
+    }
+    let quote5 = {
+        text : '«Красота спасёт мир.»',
+        author : 'Фёдор Достоевский'
+    }
+
+    let quotes = [quote1 ,quote2 ,quote3 ,quote4 ,quote5]
+
+
+    function randomQuote() {
+        randomlnt = Math.floor(Math.random() * 5) + 0
+        let quote = quotes[randomlnt]
+        text.textContent = quote.text
+        author.textContent = quote.author
+    }
+  </script>
+</body>
+</html>

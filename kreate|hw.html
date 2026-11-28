@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .parent{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+</style>
+<body>
+    <div id="parent" class="parent">
+    <h1>Cоздавать цветные блоки с заданными размерами.</h1>
+
+    <input type="text" id="color1" placeholder="Поле для цвета ">
+    <input type="text" id="width1" placeholder="Поле для ширины">
+    <input type="text" id="height1" placeholder="Поле для высоты">
+
+    <button onclick="make_a_box()">Создать</button>
+    
+    <button onclick="make_random_box()">Создать случайный</button>
+    
+    </div>
+<script>
+    let color1 = document.getElementById('color1')
+    let width1 = document.getElementById('width1')
+    let height1 = document.getElementById('height1')
+    let colors = ['red', 'orange', 'yellow', 'green', 'aqua', 'blue', 'purpole']
+    let parent = document.getElementById('parent')
+    let ra_box = document.getElementById('ra_box')
+
+    function make_a_box() {
+        if (ra_box != undefined) {
+            ra_box.remove();
+        }
+        for (const item of colors) {
+            if (item == color1.value) {
+                // console.log(value_h,value_w)
+                let value_w = Number(width1.value)
+                let value_h = Number(height1.value)
+                create_block('box',color1.value,value_w,value_h)   
+            }
+
+        }
+        color1.value = ''
+        height1.value = ''
+        width1.value = ''
+    }
+
+    function make_random_box() {
+        if (ra_box != undefined) {
+            ra_box.remove();
+        }
+        randomlnt = Math.floor(Math.random() * 6) + 0
+        let color = colors[randomlnt]
+        let count = Math.floor(Math.random() * 500) + 10
+        let count2 = Math.floor(Math.random() * 500) + 10
+        create_block('ra_box',color,count,count2)
+        ra_box = document.getElementById('ra_box')
+    }
+
+    function create_block(block_id,color, value_w, value_h) {
+        let box = document.createElement('div');
+        box.id = block_id;
+        box.style.backgroundColor = color
+        // box.style.width = width1.value + 'px'
+        // box.style.height = height1.value + 'px'
+        box.style.width = value_w + 'px'
+        box.style.height = value_h + 'px'
+        console.log('hello')
+        parent.appendChild(box)
+    }
+
+</script>
+</body>
+</html>

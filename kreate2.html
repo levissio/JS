@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Карточка товара</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form input,
+        .form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .form button {
+            width: 100%;
+            padding: 10px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .form button:hover {
+            background: #27ae60;
+        }
+
+        /* === Стили карточки === */
+        #cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            width: 250px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid #2ecc71;
+        }
+
+        .card .title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .card .price {
+            font-size: 18px;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .card .count {
+            font-size: 14px;
+            color: #888;
+            margin: 5px 0;
+        }
+
+        .card .desc {
+            font-size: 14px;
+            color: #555;
+            margin: 10px 0 0 0;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- === Форма === -->
+    <div class="form">
+        <input type="text" id="title" placeholder="Название товара">
+        <input type="number" id="price" placeholder="Цена (₽)">
+        <input type="number" id="count" placeholder="Количество (шт.)">
+        <textarea id="desc" placeholder="Описание" rows="3"></textarea>
+        <button onclick="add_product()">Добавить товар</button>
+    </div>
+
+    <!-- === Контейнер для карточек === -->
+    <div id="cards"></div>
+
+<script>
+    let titleInput = document.getElementById("title");
+    let priceInput = document.getElementById("price");
+    let countInput = document.getElementById("count");
+    let descInput = document.getElementById("desc");
+    let cards = document.getElementById("cards");
+
+    function add_product() {
+        if (titleInput.value.trim() === ''
+        || priceInput.value === ''||
+        countInput.value === '') {
+            alert('Заполните название, цену и количество!')
+            return
+        }
+
+
+        let card = document.createElement('div');
+        card.className = 'card';
+
+        let title = document.createElement('p');
+        title.className = 'title';
+        title.textContent = titleInput.value;
+        
+        let price = document.createElement('p');
+        price.className = 'price';
+        price.textContent =priceInput.value;
+        
+        let count = document.createElement('p');
+        count.className = 'count';
+        count.textContent = countInput.value;
+
+        let desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = descInput.value || "Без описания";
+
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(count);
+        card.appendChild(desc);
+        cards.appendChild(card)
+    }
+
+</script>
+</body>
+</html>

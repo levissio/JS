@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Случайный отступ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #eef2f5;
+    }
+    #box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      /* сюда будет применяться случайный margin */
+    }
+    #btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #27ae60;
+      color: white;
+      cursor: pointer;
+    }
+    #btn:hover { background: #1e8449; }
+  </style>
+</head>
+<body>
+
+  <div id="box">
+    <p>Нажми кнопку — блок сдвинется на случайный отступ.</p>
+    <button id="btn" onclick="randomMargin()">Случайный отступ</button>
+  </div>
+
+<script>
+    let box = document.getElementById('box')
+    randomlnt = Math.floor(Math.random() * 100) + 0
+
+    function randomMargin(params) {
+        let count = Math.floor(Math.random() * 1000) + 0
+        let count2 = Math.floor(Math.random() * 1000) + 0
+        box.style.marginTop = String(count) + 'px'
+        box.style.marginLeft = String(count2) + 'px'
+    }
+</script>
+</body>

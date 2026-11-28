@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box{
+        width: 100px;
+        height: 100px;
+        background-color:rgb(0, 255, 21) ;
+        margin-top: 20px;
+        margin-left: 20px;
+        
+    }
+</style>
+<body>
+    <h1 id="title"></h1>
+    <button onclick="number()">Number</button>
+    <button onclick="randomColor()">Color</button>
+
+    <div id="box" class="box" onclick="randomColor2()"></div>
+<script>
+    let randomlnt = Math.floor(Math.random() * 20) + 2
+    let title = document.getElementById('title')
+    let colors = ['red', 'orange', 'yellow', 'green', 'aqua', 'blue', 'purpole']
+    let box = document.getElementById('box')
+
+    function number() {
+        randomlnt = Math.floor(Math.random() * 20) + 1
+        title.textContent = randomlnt
+    }
+    function randomColor() {
+        randomlnt = Math.floor(Math.random() * 6) + 0
+        let color = colors[randomlnt]
+        document.body.style.backgroundColor = color
+    }
+    function randomColor2() {
+        randomlnt = Math.floor(Math.random() * 6) + 0
+        let color = colors[randomlnt]
+        box.style.backgroundColor = color
+        let count = Math.floor(Math.random() * 1000) + 10
+        let count2 = Math.floor(Math.random() * 1000) + 10
+        box.style.height = String(count) + 'px'
+        box.style.width = String(count2) + 'px'
+    }
+
+                                            
+</script>
+</body>
+</html>

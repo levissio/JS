@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Случайный факт</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    #box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      text-align: center;
+    }
+    #text {
+      color: #333;
+      font-size: 18px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    #btn {
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background: #4a90e2;
+        color: white;
+        cursor: pointer;
+    }
+    #btn:hover { background: #357abd; }
+  </style>
+</head>
+<body>
+
+    <div id="box">
+        <p id="text">Нажми кнопку, чтобы получить случайный факт!</p>
+        <button id="btn" onclick="randomFackt()">Случайный факт</button>
+    </div>
+
+<script>
+    let text = document.getElementById('text')
+    let fakts = ['Осьминоги имеют три сердца и голубую кровь: она содержит медь, а не железо.'
+    ,'Мёд практически не портится. Съедобный мёд находили в египетских гробницах возрастом несколько тысяч лет.'
+    ,'Бананы слегка радиоактивны из-за калия-40, но совершенно безопасны.'
+    ,'Венера вращается вокруг своей оси так медленно, что её сутки длиннее года.'
+    ,'Эйфелева башня летом становится выше примерно на 15 сантиметров: металл расширяется от жары.'
+    ,'Вомбаты оставляют кубические какашки, единственные такие в животном мире.'
+    ,'Человеческий нос способен различать около триллиона запахов, по результатам одного из исследований.'
+    ,'Человеческий нос способен различать около триллиона запахов, по результатам одного из исследований.'
+    ,'Человеческий нос способен различать около триллиона запахов, по результатам одного из исследований.'
+    ,'Кошки проводят во сне до двух третей жизни.']
+
+    function randomFackt() {
+        randomlnt = Math.floor(Math.random() * 9) + 0
+        let fakt = fakts[randomlnt]
+        text.textContent = fakt
+    }
+</script>
+</body>
+</html>

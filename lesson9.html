@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Работа с классом .box</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background: #ddd;
+            border: 2px solid #888;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        button {
+            display: block;
+            margin: 10px 0;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">Блок 1</div>
+    <div class="box">Блок 2</div>
+    <div class="box">Блок 3</div>
+    <div class="box">Блок 4</div>
+
+    <button onclick="change_red()">Красный фон всем</button>
+    <button onclick="change_green()">Зелёный фон всем</button>
+    <button onclick="back()">Сброс фона (серый)</button>
+    <button>Текст "Привет" во все блоки</button>
+    <button>Нумерация блоков по порядку</button>
+    <button>Красный только чётным</button>
+    <button>Вывести текст всех в консоль</button>
+    <button>Показать количество блоков</button>
+    <button>Увеличить ширину на 20px всем</button>
+
+<script>
+    let boxes = document.querySelectorAll('.box')
+
+    function change_red() {
+        for (let box of boxes) {
+            box.style.backgroundColor = 'red'
+        }
+    }
+    function change_green() {
+        for (const box of boxes) {
+            box.style.backgroundColor = 'green'
+        }
+    }
+    function back() {
+        for (const box of boxes) {
+            box.style.backgroundColor = ' #ddd'
+        }
+    }
+    function hello() {
+        for (const box of boxes) {
+            box.textContent = 'Привет'
+        }
+    }
+ 
+</script>
+</body>
+</html>

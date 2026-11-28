@@ -1,0 +1,204 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <!DOCTYPE html>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    .menu{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+    button{
+        padding: 10px 15px;
+        font-size: 20px;
+        background-color: lime;
+        border-radius: 10px;
+        border: none;
+        width: 250px;
+        margin-top: 10px;
+    }
+    h1{
+        margin-top: 10px;
+        font-size: 40px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    input{
+        font-size: 20px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid;
+        background-color: green;
+        color: #fff;
+    }
+    .box{
+        margin-top: 5px;
+        border: 1px solid;
+        height: 40px;
+        box-sizing: border-box;
+        background-color: rgb(0, 242, 255);
+    }
+
+</style>
+<body>
+    <div class="menu" id="screen_menu">
+        <h1>Мечта: велосепед</h1>
+        <button onclick="screen_deposit_()">Отложить деньги</button>
+        <button onclick="screen_withdraw_()">Забрать деньги</button>
+        <button onclick="screen_history_()">История</button>
+        <button onclick="again_screen_()">Начать заново</button>
+        <div id="box" class="box"></div>
+        <h3 id="how_many"></h3>
+    </div>
+
+    <div class="menu" id="screen_deposit">
+        <h1>Отложить деньги</h1>
+        <input id="full" type="number" placeholder="Введите сумму">
+        <button onclick="add_money(), screen_menu_()">Отложить</button>
+        <button onclick="screen_menu_()"> Назад в меню</button>
+    </div>
+
+
+    <div class="menu" id="screen_withdraw">
+        <h1>Снять баланс</h1>
+        <input id="clear" type="number" placeholder="Введите сумму">
+        <button onclick="minus_money(),screen_menu_()">Снять</button>
+        <button onclick="screen_menu_()"> Назад в меню</button>
+    </div>
+
+
+    <div class="menu" id="screen_history">
+        <h1>Ваша историа</h1>
+        <h2 id="history_text">Пока пусто</h2>
+        <button onclick="screen_menu_()"> Назад в меню</button>
+    </div>
+
+
+    <div class="menu" id="again_screen">
+        <h1>Начать заново?</h1>
+        <button onclick="again(),screen_menu_()">Да</button>
+        <button onclick="screen_menu_()"> Назад в меню</button>
+    </div>
+<script>
+    let screen_menu = document.getElementById('screen_menu');
+    let screen_deposit = document.getElementById('screen_deposit');
+    let screen_withdraw = document.getElementById('screen_withdraw');
+    let screen_history = document.getElementById('screen_history');
+    let again_screen = document.getElementById('again_screen');
+    let  = document.getElementById('');
+    let history = []
+    let history_text = document.getElementById('history_text');
+    let box = document.getElementById('box');
+    let clear = document.getElementById('clear');
+    let balance = 0;
+    let balance_div_width = 0;
+    let full = document.getElementById('full');
+    let how_many = document.getElementById('how_many')
+
+    how_many.textContent = balance + '$ из 500$' 
+
+    screen_deposit.style.display = 'none';
+    screen_withdraw.style.display = 'none';
+    screen_history.style.display = 'none';
+    again_screen.style.display = 'none';
+
+    function screen_menu_() {
+        screen_menu.style.display = 'flex';
+        screen_deposit.style.display = 'none';
+        screen_withdraw.style.display = 'none';
+        screen_history.style.display = 'none';
+        again_screen.style.display = 'none';
+    }
+    function screen_deposit_() {
+        screen_menu.style.display = 'none';
+        screen_deposit.style.display = 'flex';
+        screen_withdraw.style.display = 'none';
+        screen_history.style.display = 'none';
+        again_screen.style.display = 'none';
+    }
+    function screen_withdraw_() {
+        screen_menu.style.display = 'none';
+        screen_deposit.style.display = 'none';
+        screen_withdraw.style.display = 'flex';
+        screen_history.style.display = 'none';
+        again_screen.style.display = 'none';
+    }
+    function screen_history_() {
+        screen_menu.style.display = 'none';
+        screen_deposit.style.display = 'none';
+        screen_withdraw.style.display = 'none';
+        screen_history.style.display = 'flex';
+        again_screen.style.display = 'none';
+    }
+    function again_screen_() {
+        screen_menu.style.display = 'none';
+        screen_deposit.style.display = 'none';
+        screen_withdraw.style.display = 'none';
+        screen_history.style.display = 'none';
+        again_screen.style.display = 'flex';
+    }
+    function update_history() {
+        history_text.textContent = history.join('\n')
+    }
+    function add_money() {
+        if(full.value <= 100){
+            let money = Number(full.value)
+            balance += money
+            balance_div_width += money
+            box.style.width = balance_div_width  + 'px';
+            console.log(box.style.width)
+            let text = '+' + money + '$'
+            history.push(text)
+            update_history()
+            how_many.textContent = balance + '$ из 500$'
+            full.value = ''
+            if (balance == 500) {
+                alert("Поздравляю вы накопили!")
+            }
+        }
+        else{
+            alert('Слишком много вы хотите.')
+            full.value = ''
+        }
+        
+    }
+    function minus_money() {
+        if (clear.value <= balance){
+            let money = Number(clear.value)
+            balance -= money
+            balance_div_width -= money
+            box.style.width = balance_div_width  + 'px';
+            let text = '-' + money + '$'
+            history.push(text)
+            update_history()
+            how_many.textContent = balance + '$ из 500$'
+            full.value = ''
+        }
+        else{
+            alert('Тут так много нет.')
+            full.value = ''
+        }
+    }
+    function again() {
+        balance = 0
+        history_text.textContent = 'Пока пусто'
+        history = []
+        how_many.textContent = balance + '$ из 500$'
+        box.style.width = '0px'
+        balance_div_width = 0
+    }
+    if (balance == 500) {
+        alert("Поздравляю вы накопили!")
+    }
+
+</script>
+</body>
+</html>

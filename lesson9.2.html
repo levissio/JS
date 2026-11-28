@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Угадай число</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        font-family: system-ui, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    .game {
+        background: #fff;
+        padding: 24px 28px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.1);
+        width: 320px;
+        text-align: center;
+    }
+    h1 {
+        font-size: 20px;
+        margin: 0 0 16px;
+    }
+    input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-bottom: 12px;
+    }
+    .buttons {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    button {
+        flex: 1;
+        padding: 10px;
+        font-size: 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #4a90e2;
+        color: #fff;
+        transition: background .2s;
+    }
+    button:hover { background: #357abd; }
+    button.secondary { background: #9aa5b1; }
+    button.secondary:hover { background: #7a8590; }
+    #message {
+        font-size: 15px;
+        min-height: 22px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+    .hint-lower { color: #e67e22; }
+    .hint-higher { color: #2980b9; }
+    .win { color: #27ae60; }
+    .lose { color: #c0392b; }
+    #attempts {
+        font-size: 13px;
+        color: #666;
+    }
+</style>
+</head>
+<body>
+    <div class="game">
+        <h1>Угадай число (1–100)</h1>
+
+        <input
+            type="number"
+            id="guessInput"
+            placeholder="Введите число"
+            min="1"
+            max="100"
+            onkeydown="if(event.key==='Enter') checkGuess()">
+
+        <div class="buttons">
+            <button onclick="checkGuess()">Проверить</button>
+            <button class="secondary" onclick="restartGame()">Заново</button>
+        </div>
+
+        <div id="message"></div>
+        <div id="attempts">Попыток: 0</div>
+    </div>
+
+<script>
+    let guessInput = document.getElementById('guessInput')
+    let message = document.getElementById('message')
+    let attempts = document.getElementById('attempts')
+    let secretNumber = Math.floor(Math.random() * 100) + 1
+    let attempt = 0
+
+    function checkGuess() {
+        let guess = Number(guessInput.value)
+        if (guessInput.value === "" || isNaN(guess)) {
+            message.textContent = "Введи число!";
+            message.className = "lose";
+            return;
+        }
+        if (guess < 1 || guess > 100) {
+            message.textContent = "Число должно быть от 1 до 100";
+            message.className = "lose";
+            return;
+        }
+
+        attempt++
+        attempts.textContent = 'Попыток: ' + attempt;
+
+        if (guess < secretNumber) {
+            message.textContent = "Больше! ⬆️";
+            message.className = "hint-lower";
+        }
+        else if (guess > secretNumber) {
+            message.textContent = "Меньше! ⬇️";
+            message.className = "hint-higher";
+        } 
+        else {
+            message.textContent = "Угадал! 🎉 Попыток: " + attempt;
+            message.className = "win";
+        }
+        guessInput.value = ''
+    }
+    function restartGame() {
+        attempt = 0
+        secretNumber = Math.floor(Math.random() * 100) + 1
+        message.textContent = ''
+        attempts.textContent = 'Попыток: ' + attempt;
+        guessInput.value = ''
+    }
+
+</script>
+</body>
+</html>
+

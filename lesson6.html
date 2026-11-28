@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .result{
+        text-align: center;
+        font-size: 50px;
+    }
+    .block{
+        width: 200px;
+        height: 200px;
+        background-color: aquamarine;
+        margin-top: 20px;
+    }
+    button{
+        margin-top: 20px;
+        background-color: white;
+    }
+</style>
+<body>
+    <h1 id="title">Привет мир!</h1>
+    <button onclick="change()">Поменять текст</button>
+    <button onclick="change2()">вернуть текст</button>
+    <button onclick="text()">дп</button>
+    <h1 id="result" class="result">0</h1>
+    <button onclick="plus()">+</button>
+    <button onclick="minus()">-</button>
+    <div id="block1" class="block"></div>
+    <div id="block2" class="block"></div>
+    <div id="block3" class="block"></div>
+    <button onclick="changeColor1()">Поменять цвет block1</button>
+    <button onclick="changeColor2()">Поменять цвет block2</button>
+    <button onclick="changeColor3()">Поменять цвет block3</button>
+
+<script>
+    let title = document.getElementById("title");
+    let result = document.getElementById('result')
+    let coin = 0
+    let block1 = document.getElementById('block1')
+    let block2 = document.getElementById('block2')
+    let block3 = document.getElementById('block3')
+
+
+    function change(){
+        title.style.color = "red";
+        title.textContent = "Пока мир"
+    }
+
+    function change2(){
+        title.style.color = "black";
+        title.textContent = "Привет мир"
+    }
+
+    function text() {
+        title.style.color = 'blue'
+        title.textContent = 'Добро пожаловать'
+    }
+
+    function plus() {
+        coin++
+        result.textContent = coin
+        if (coin > 10) {
+            document.body.style.backgroundColor = 'red'
+        }
+    }
+
+    function minus() {
+        coin--
+        if (coin < 0) {
+            coin = 0
+        }
+        result.textContent = coin
+        if (coin <= 10) {
+            document.body.style.backgroundColor = 'white'
+        }
+    }
+
+    function changeColor1() {
+        block1.style.backgroundColor = 'red'
+    }
+
+    function changeColor2() {
+        block2.style.backgroundColor = 'yellow'
+    }
+
+    function changeColor3() {
+        block3.style.backgroundColor = 'green'
+    }
+
+</script>
+</body>
+
+</html>

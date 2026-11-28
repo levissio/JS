@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="login" placeholder="Введите логин: ">
+    <br>
+    <input type="text" id="password" placeholder="Введите пароль: ">
+    <br>
+    <button onclick="check()">Провереть доступ</button>
+    <h1 id="title"></h1>
+    <input type="number" id="num" placeholder="Введите число">
+    <br>
+    <input type="number" id="num2" placeholder="Введите число">
+    <br>
+    <button onclick="plus()">+</button>
+    <button onclick="minus()">-</button>
+    <button onclick="mult()">*</button>
+    <button onclick="div()">/</button>
+    <h1 id="title2"></h1>
+    <input type="number" id="ber" placeholder="Введите число">
+    <h1 id="title3"></h1>
+    <button onclick="tenOrNot()">Провереть</button>
+
+<script>
+    let login = document.getElementById('login')
+    let password = document.getElementById('password')
+    let title = document.getElementById('title')
+    let num = document.getElementById('num')
+    let num2 = document.getElementById('num2')
+    let title2 = document.getElementById('title2')
+    let ber = document.getElementById('ber')
+    let title3 = document.getElementById('title3')
+
+    function check() {
+        if (login.value == 'admin' && password.value == '7777') {
+            title.style.color = 'green'
+            title.textContent = 'Вход свободен'
+        }
+        else{
+            title.style.color = 'red'
+            title.textContent = 'Вход запрещен'
+        }
+        login.value = ''
+        password.value = ''
+    }
+    function plus() {
+        let number = Number(num.value)
+        let number2 = Number(num2.value)
+        title2.textContent = number + number2
+        num.value = ''
+        num2.value = ''
+    }
+    function minus() {
+        let number = Number(num.value)
+        let number2 = Number(num2.value)
+        title2.textContent = number - number2
+        num.value = ''
+        num2.value = ''
+    }
+    function mult() {
+        let number = Number(num.value)
+        let number2 = Number(num2.value)
+        title2.textContent = number * number2
+        num.value = ''
+        num2.value = ''
+    }
+    function div() {
+        let number = Number(num.value)
+        let number2 = Number(num2.value)
+        title2.textContent = number / number2
+        num.value = ''
+        num2.value = ''
+    }
+    function tenOrNot() {
+        let number = Number(ber.value)
+        if (number == 10) {
+            title3.textContent = 'Вход свободен'
+        }
+    }
+
+</script>
+</body>
+</html>
