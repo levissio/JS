@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #f0f2f5;
+  }
+  .converter {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    width: 320px;
+  }
+  h2 { text-align: center; margin-top: 0; }
+  input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  button {
+    background: #4a7dff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  button:hover { background: #3560d4; }
+  .result {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #2a8a3a;
+    min-height: 28px;
+  }
+</style>
+<body>
+    <div class="converter">
+        <h2>Конвертер валют</h2>
+        <input type="number" id="amount" placeholder="Введите сумму" value="100" min="0">
+        <br><br>
+        <select id="from">
+            <option value="USD" selected>USD — Доллар США</option>
+            <option value="EUR">EUR — Евро</option>
+            <option value="RUB">RUB — Российский рубль</option>
+            <option value="GBP">GBP — Фунт стерлингов</option>
+            <option value="CNY">CNY — Китайский юань</option>
+            <option value="JPY">JPY — Японская йена</option>
+        </select>
+        <select id="to">
+            <option value="USD" selected>USD — Доллар США</option>
+            <option value="EUR">EUR — Евро</option>
+            <option value="RUB">RUB — Российский рубль</option>
+            <option value="GBP">GBP — Фунт стерлингов</option>
+            <option value="CNY">CNY — Китайский юань</option>
+            <option value="JPY">JPY — Японская йена</option>
+        </select>
+        <br><br>
+        <button onclick="convert()">Конвертировать</button>
+        <p class="result" id="result"></p>
+    </div>
+<script>
+    const rates = {
+        USD:1,
+        EUR:0.92,
+        RUB:92.5,
+        GBP:0.79,
+        CNY:7.25,
+        JPY:148.5
+    };
+    let amount_input = document.getElementById('amount')
+    let from_select = document.getElementById('from')
+    let to_select = document.getElementById('to')
+    let result = document.getElementById('result')
+
+    function convert() {
+        const amount = parseFloat(amount_input.value) || 0;
+        const from = from_select.value;
+        const to = to_select.value;
+        const inUSD = amount/rates[from];
+        const res = inUSD*rates[to];
+        
+        result.textContent = amount+' '+from+' = '+res.toFixed(2)+' '+to
+    }
+</script>
+</body>
+</html>

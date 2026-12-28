@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="getActive()">Become a activity</button>
+    <p id="active_text"></p>
+<script>
+
+    async function getActive() {
+        const response = await fetch('https://www.boredapi.com/api/activity')
+        const answer = await response.json()
+        let active_text = document.getElementById('active_text')
+        active_text.textContent = answer.activity
+    }
+</script>
+</body>
+</html>

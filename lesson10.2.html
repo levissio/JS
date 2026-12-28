@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Конвертер единиц</title>
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #e8f0ff, #f7f9fc);
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 16px;
+    }
+
+    .page {
+        width: 100%;
+        max-width: 520px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #1f2d3d;
+        margin: 0 0 24px;
+        font-size: 26px;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 6px 20px rgba(30, 60, 120, 0.08);
+        border: 1px solid #e6ecf5;
+    }
+
+    .card h2 {
+        margin: 0 0 16px;
+        font-size: 18px;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #e8f0ff;
+        color: #3466d6;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        color: #5a6b7b;
+        margin: 12px 0 6px;
+        font-weight: 600;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 11px 12px;
+        font-size: 15px;
+        border: 1px solid #cfd8e3;
+        border-radius: 10px;
+        background: #fafbfd;
+        outline: none;
+        transition: 0.15s;
+    }
+
+    input:focus, select:focus {
+        border-color: #4a7dff;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(74, 125, 255, 0.15);
+    }
+
+    .row {
+        display: flex;
+        gap: 12px;
+    }
+
+    .row > div {
+        flex: 1;
+    }
+
+    button {
+        margin-top: 16px;
+        background: #4a7dff;
+        color: #fff;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+    }
+
+    button:hover { background: #3560d4; }
+    button:active { transform: scale(0.99); }
+
+    .result {
+        margin-top: 16px;
+        padding: 14px;
+        background: #f0f7ff;
+        border: 1px dashed #b6cdf5;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: #2a8a3a;
+        min-height: 24px;
+    }
+</style>
+</head>
+<body>
+
+<div class="page">
+    <h1>📏 Конвертер единиц</h1>
+
+    <!-- ================= ДЛИНА ================= -->
+    <div class="card">
+        <h2>Длина <span class="badge">см ↔ м</span></h2>
+      
+        <label>Значение</label>
+        <input type="number" id="value" placeholder="Введите число" value="100">
+      
+        <div class="row">
+            <div>
+                <label>Из</label>
+                <select id="from">
+                    <option value="cm" selected>см</option>
+                    <option value="m">м</option>
+                </select>
+            </div>
+            <div>
+                <label>В</label>
+                <select id="to">
+                    <option value="cm">см</option>
+                    <option value="m" selected>м</option>
+                </select>
+            </div>
+        </div>
+      
+        <button id="convert" onclick="convert()">Конвертировать</button>
+        <div class="result" id="result"></div>
+    </div>
+
+</div>
+
+<script>
+    const rates = {
+        cm:0.01,
+        m:1
+    }
+    let value_input = document.getElementById('value')
+    let from_select = document.getElementById('from')
+    let to_select = document.getElementById('to')
+    let result = document.getElementById('result')
+    
+    function convert() {
+        const va = parseFloat(value_input.value) || 0;
+        const from = from_select.value;
+        const to = to_select.value;
+        if (from_select.value == "cm" && to_select.value == "m") {
+            const inCM = va/100;
+            console.log(from)
+            result.textContent = va+' '+from+' = '+inCM.toFixed(2)+' '+to
+        }
+        else if (from_select.value == "m" && to_select.value == "cm") {
+            const inM = va*100;
+            console.log(from)
+            result.textContent = va+' '+from+' = '+inM.toFixed(2)+' '+to
+        }
+        else{
+            result.textContent = 'Ты и сам сможеш это пощитать!😡'
+        }
+    }
+
+</script>
+
+</body>
+</html>
